@@ -24,7 +24,7 @@
   },
   "agents": {
     "pro": {
-      "provider": "claude",
+      "provider": "openai",
       "persona_file": "prompts/personas/pro_persona.md"
     },
     "con": {
@@ -32,7 +32,7 @@
       "persona_file": "prompts/personas/con_persona.md"
     },
     "judge": {
-      "provider": "claude",
+      "provider": "openai",
       "rubric_file": "prompts/judge_rubric.md"
     }
   },

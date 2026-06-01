@@ -19,8 +19,8 @@ def test_repo_root_default(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_load_setup(temp_config_dir) -> None:
     setup = load_setup()
-    assert "claude" in setup.providers
-    assert setup.agents["pro"].provider == "claude"
+    assert "openai" in setup.providers
+    assert setup.agents["pro"].provider == "openai"
     assert setup.agents["con"].provider == "openai"
 
 

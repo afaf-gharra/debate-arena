@@ -9,7 +9,7 @@ from debate_arena.sdk.sdk import DebateSDK
 def test_sdk_exposes_version_and_config(temp_config_dir) -> None:
     sdk = DebateSDK()
     assert sdk.version == "1.00"
-    assert sdk.setup().agents["pro"].provider == "claude"
+    assert sdk.setup().agents["pro"].provider == "openai"
     assert sdk.debate_config().pings_per_side > 0
 
 
