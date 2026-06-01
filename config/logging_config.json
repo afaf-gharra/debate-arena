@@ -1,0 +1,7 @@
+{
+  "level": "INFO",
+  "directory": "logs",
+  "max_lines_per_file": 500,
+  "max_files": 20,
+  "filename_prefix": "debate"
+}

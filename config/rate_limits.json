@@ -1,0 +1,35 @@
+{
+  "monthly_budget_usd": 5.00,
+  "providers": {
+    "claude": {
+      "requests_per_minute": 30,
+      "tokens_per_minute": 80000,
+      "input_price_per_1k_tokens_usd": 0.003,
+      "output_price_per_1k_tokens_usd": 0.015,
+      "max_retries": 3,
+      "retry_base_delay_seconds": 2.0,
+      "retry_max_delay_seconds": 30.0
+    },
+    "openai": {
+      "requests_per_minute": 60,
+      "tokens_per_minute": 200000,
+      "input_price_per_1k_tokens_usd": 0.00015,
+      "output_price_per_1k_tokens_usd": 0.0006,
+      "max_retries": 3,
+      "retry_base_delay_seconds": 2.0,
+      "retry_max_delay_seconds": 30.0
+    },
+    "tavily": {
+      "requests_per_minute": 60,
+      "max_retries": 2,
+      "retry_base_delay_seconds": 1.0,
+      "retry_max_delay_seconds": 10.0
+    },
+    "duckduckgo": {
+      "requests_per_minute": 30,
+      "max_retries": 2,
+      "retry_base_delay_seconds": 1.0,
+      "retry_max_delay_seconds": 10.0
+    }
+  }
+}

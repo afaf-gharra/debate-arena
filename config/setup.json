@@ -1,0 +1,50 @@
+{
+  "app": {
+    "name": "Debate Arena",
+    "version": "1.00"
+  },
+  "paths": {
+    "logs_dir": "logs",
+    "transcripts_dir": "transcripts",
+    "prompts_dir": "prompts"
+  },
+  "providers": {
+    "claude": {
+      "model": "claude-sonnet-4-5",
+      "max_tokens": 1024,
+      "temperature": 0.7,
+      "request_timeout_seconds": 60
+    },
+    "openai": {
+      "model": "gpt-4o-mini",
+      "max_tokens": 1024,
+      "temperature": 0.7,
+      "request_timeout_seconds": 60
+    }
+  },
+  "agents": {
+    "pro": {
+      "provider": "claude",
+      "persona_file": "prompts/personas/pro_persona.md"
+    },
+    "con": {
+      "provider": "openai",
+      "persona_file": "prompts/personas/con_persona.md"
+    },
+    "judge": {
+      "provider": "claude",
+      "rubric_file": "prompts/judge_rubric.md"
+    }
+  },
+  "web_search": {
+    "primary": "tavily",
+    "fallback": "duckduckgo",
+    "max_results": 4,
+    "timeout_seconds": 20
+  },
+  "watchdog": {
+    "keepalive_interval_seconds": 5,
+    "missed_keepalives_before_restart": 3,
+    "max_restarts_per_child": 2
+  }
+}

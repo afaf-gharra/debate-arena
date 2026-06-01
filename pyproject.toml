@@ -1,0 +1,65 @@
+[project]
+name = "debate-arena"
+version = "1.00"
+description = "Multi-process AI debate system: Father (Judge) orchestrates Pro (Claude) vs Con (OpenAI)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Debate Arena Team" },
+]
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.55.0",
+    "tavily-python>=0.5.0",
+    "duckduckgo-search>=6.3.0",
+    "streamlit>=1.40.0",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "httpx>=0.27.0",
+    "tiktoken>=0.8.0",
+    "rich>=13.9.0",
+]
+
+[project.scripts]
+debate-cli = "debate_arena.ui.cli:main"
+debate-runner = "debate_arena.agents.runner:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/debate_arena"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["src/debate_arena"]
+branch = true
+omit = [
+    "src/debate_arena/ui/streamlit_app.py",
+    "src/debate_arena/ui/cli.py",
+    "src/debate_arena/agents/runner.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

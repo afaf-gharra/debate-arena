@@ -1,0 +1,33 @@
+line-length = 100
+target-version = "py312"
+extend-exclude = ["transcripts", "logs", ".venv"]
+
+[lint]
+select = [
+    "E", "F", "W",   # pyflakes/pycodestyle
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "SIM",           # simplify
+    "RUF",           # ruff-specific
+    "N",             # naming
+    "C4",            # comprehensions
+    "PTH",           # pathlib
+    "S",             # bandit security
+    "T20",           # no print (use logger)
+    "ASYNC",         # async best practices
+]
+ignore = [
+    "S101",  # asserts ok in tests
+    "S603",  # subprocess required for multi-process design
+    "S607",  # subprocess paths
+    "B017",  # broad pytest.raises(Exception) is fine for boundary tests
+    "UP042", # str+Enum mixin is intentional for stable JSON serialization
+    "E501",  # docstrings occasionally exceed 100 chars; harmless
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S", "T20", "B017", "SIM105", "RUF006"]
+"src/debate_arena/cli/**" = ["T20"]   # CLI prints to terminal
+"src/debate_arena/agents/runner.py" = ["T20"]
+"src/debate_arena/ui/cli.py" = ["T20"]
