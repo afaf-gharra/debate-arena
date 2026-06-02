@@ -153,6 +153,8 @@ class DebateOrchestrator:
     async def _spawn(self, role: Role) -> AgentProcess:
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
         env["DEBATE_PROCESS_TAG"] = role.value
         proc = await asyncio.create_subprocess_exec(
             sys.executable,
@@ -243,7 +245,7 @@ class DebateOrchestrator:
         line = await agent.proc.stdout.readline()
         if not line:
             raise ConnectionError(f"Agent {agent.role.value} closed stdout")
-        return Message.from_json_line(line.decode("utf-8").strip())
+        return Message.from_json_line(line.decode("utf-8", errors="replace").strip())
 
     async def _restart(self, agent: AgentProcess) -> None:
         await self._terminate(agent)
